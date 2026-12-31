@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Locked In Love — For Zubi ♡</title>
+  <meta name="description" content="A secret, just for us — For Zubi ♡">
+  <meta name="theme-color" content="#3a1421">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Secret, Just For Us ♡">
+  <meta property="og:description" content="For Zubi ♡ — Tap to unlock a little keepsake made just for you.">
+  <meta property="og:image" content="/assets/roses_wall.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Secret, Just For Us ♡">
+  <meta name="twitter:description" content="For Zubi ♡ — Tap to unlock a little keepsake made just for you.">
+  <meta name="twitter:image" content="/assets/roses_wall.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --ll-glass-bg: rgba(255, 240, 246, 0.30);
+      --ll-glass-border: rgba(255, 255, 255, 0.45);
+      --ll-glass-shadow: 0 24px 60px -20px rgba(140, 80, 100, 0.45);
+      --ll-font-display: 'Cormorant Garamond', Georgia, serif;
+      --ll-font-cursive: 'Great Vibes', cursive;
+      --ll-font-letter: 'Marck Script', 'Caveat', cursive;
+      --ll-font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --ll-fg: #3f222f;
+      --ll-fg-85: rgba(63, 34, 47, 0.92);
+      --ll-error-flash: rgba(220, 60, 60, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background-color: #3a1421;
+      color: var(--ll-fg);
+      font-family: var(--ll-font-ui);
+      overflow-x: hidden;
+    }
+
+    /* Fixed dreamy rose petal backdrop */
+    .ll-fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("./assets/letter_bg.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+
+    .ll-fixed-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 220, 232, 0.14), rgba(58, 18, 34, 0.28));
+      pointer-events: none;
+    }
+
+    /* Falling petals canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Animations matching GiftPage Locked In Love */
+    @keyframes ll-enter-page {
+      0% { opacity: 0; transform: translateY(3.5rem) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes ll-shake {
+      10%, 90% { transform: translateX(-8px); }
+      20%, 80% { transform: translateX(10px); }
+      30%, 50%, 70% { transform: translateX(-14px); }
+      40%, 60% { transform: translateX(14px); }
+    }
+
+    @keyframes ll-soft-pulse {
+      0%, 100% { box-shadow: 0 18px 42px -14px rgba(140, 80, 100, 0.55); }
+      50% { box-shadow: 0 18px 54px -10px rgba(185, 100, 125, 0.78); }
+    }
+
+    @keyframes ll-flower-sway-left {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(-12px, -16px) rotate(-4deg) scale(1.05); }
+    }
+
+    @keyframes ll-flower-sway-right {
+      0%, 100% { transform: translate(0, 0) scaleX(-1) rotate(0deg) scale(1); }
+      50% { transform: translate(12px, -14px) scaleX(-1) rotate(-4deg) scale(1.05); }
+    }
+
+    @keyframes ll-bloom-part-left {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+      40% { transform: translate(-25%, -10%) scale(1.15) rotate(-6deg); opacity: 0.9; }
+      100% { transform: translate(-155%, -20%) scale(1.3) rotate(-15deg); opacity: 0; }
+    }
+
+    @keyframes ll-bloom-part-right {
+      0% { transform: translate(0, 0) scaleX(-1) scale(1); opacity: 0.95; }
+      40% { transform: translate(25%, -10%) scaleX(-1) scale(1.15) rotate(-6deg); opacity: 0.9; }
+      100% { transform: translate(155%, -20%) scaleX(-1) scale(1.3) rotate(-15deg); opacity: 0; }
+    }
+
+    @keyframes ll-panel-unlock {
+      0% { transform: scale(1); opacity: 1; filter: blur(0); }
+      45% { transform: scale(1.08); opacity: 0.85; filter: blur(2px); }
+      100% { transform: scale(0.84); opacity: 0; filter: blur(12px); }
+    }
+
+    @keyframes ll-rose-curtain {
+      0% { opacity: 0; transform: scale(1.12); }
+      28% { opacity: 1; transform: scale(1.02); }
+      68% { opacity: 1; transform: scale(1.0); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+
+    @keyframes ll-print-window {
+      0% { max-height: 0; }
+      10% { max-height: 90px; }
+      16% { max-height: 90px; }
+      28% { max-height: 290px; }
+      35% { max-height: 290px; }
+      48% { max-height: 520px; }
+      56% { max-height: 520px; }
+      72% { max-height: 780px; }
+      80% { max-height: 780px; }
+      100% { max-height: 1500px; }
+    }
+
+    @keyframes ll-print-strip {
+      0% { transform: translateY(-100%) rotate(0deg); }
+      10% { transform: translateY(-84%) rotate(-0.45deg); }
+      16% { transform: translateY(-84%) rotate(-0.45deg); }
+      28% { transform: translateY(-60%) rotate(0.4deg); }
+      35% { transform: translateY(-60%) rotate(0.4deg); }
+      48% { transform: translateY(-38%) rotate(-0.45deg); }
+      56% { transform: translateY(-38%) rotate(-0.45deg); }
+      72% { transform: translateY(-16%) rotate(0.45deg); }
+      80% { transform: translateY(-16%) rotate(0.45deg); }
+      94% { transform: translateY(0%) rotate(-0.35deg); }
+      100% { transform: translateY(0%) rotate(0deg); }
+    }
+
+    @keyframes eq-bar {
+      0%, 100% { height: 25%; }
+      50% { height: 100%; }
+    }
+
+    @keyframes float-heart {
+      0% { transform: translateY(20px) scale(0.9); opacity: 0; }
+      20% { opacity: 0.35; }
+      80% { opacity: 0.25; }
+      100% { transform: translateY(-90px) scale(1.1); opacity: 0; }
+    }
+
+    .ll-enter {
+      animation: 1.3s cubic-bezier(0.22, 1, 0.36, 1) both ll-enter-page;
+    }
+
+    .ll-shake {
+      animation: ll-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+
+    .ll-unlocking-panel {
+      animation: ll-panel-unlock 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+
+    .ll-bloom-left {
+      animation: ll-flower-sway-left 8s ease-in-out infinite;
+    }
+    .ll-bloom-right {
+      animation: ll-flower-sway-right 9s ease-in-out infinite;
+    }
+    .ll-bloom-left.parting {
+      animation: ll-bloom-part-left 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+    .ll-bloom-right.parting {
+      animation: ll-bloom-part-right 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+
+    /* Glass keypad */
+    .ll-glass-panel {
+      background: var(--ll-glass-bg);
+      border: 1px solid var(--ll-glass-border);
+      box-shadow: var(--ll-glass-shadow);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+      animation: 3s ease-in-out infinite ll-soft-pulse;
+    }
+
+    .ll-glass-key {
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: var(--ll-fg);
+      transition: transform 0.16s ease, background 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ll-glass-key:hover {
+      background: rgba(255, 255, 255, 0.46);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .ll-glass-key:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Rose curtain transition overlay */
+    #rose-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-image: url("./assets/roses_wall.jpg");
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+      opacity: 0;
+      display: none;
+    }
+    #rose-curtain.active {
+      display: block;
+      animation: ll-rose-curtain 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Photobooth dispenser & strip */
+    .ll-dispenser-slot {
+      width: min(310px, 90vw);
+      height: 18px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, rgba(255, 235, 242, 0.92) 0%, rgba(242, 198, 214, 0.95) 60%, rgba(168, 86, 114, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 26px -6px rgba(90, 30, 52, 0.55);
+      position: relative;
+      z-index: 5;
+    }
+    .ll-dispenser-slot::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 3px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(74, 24, 42, 0.75);
+    }
+
+    .ll-print-window {
+      overflow: hidden;
+      width: min(296px, 86vw);
+      margin-top: -5px;
+      padding: 0 6px 18px;
+    }
+    .ll-print-window.printing {
+      animation: ll-print-window 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ll-print-strip-wrap.printing {
+      animation: ll-print-strip 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3D Flip scene */
+    .ll-flip-scene {
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .ll-flip-inner {
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .ll-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .ll-flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .ll-flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #fdf8f1 0%, #f5e9dc 100%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 6px;
+      box-shadow: 0 22px 46px -18px rgba(80, 30, 48, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .ll-strip-card {
+      background: #fffdfb;
+      border-radius: 6px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 24px 50px -18px rgba(72, 24, 42, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .ll-media-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #1a0d12;
+      margin-bottom: 8px;
+    }
+
+    .ll-media-slot:last-child {
+      margin-bottom: 0;
+    }
+
+    .ll-media-slot img,
+    .ll-media-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ll-sound-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #fff;
+      background: rgba(20, 10, 15, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .ll-sound-pill:hover {
+      background: rgba(176, 86, 109, 0.88);
+    }
+    .ll-sound-pill:active {
+      transform: scale(0.94);
+    }
+
+    /* Handwritten letter paper */
+    .ll-paper-sheet {
+      background: linear-gradient(rgba(252, 248, 240, 0.95), rgba(245, 238, 226, 0.93));
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      border-radius: 0.65rem;
+      box-shadow: 0 30px 70px -26px rgba(96, 36, 58, 0.58), inset 0 1px rgba(255, 255, 255, 0.85);
+      font-family: var(--ll-font-letter);
+      color: #5a3e4a;
+      position: relative;
+    }
+
+    /* Apple Music dark frosted song card */
+    .ll-song-card {
+      background: rgba(24, 16, 20, 0.82);
+      border: 1px solid rgba(255, 220, 232, 0.16);
+      box-shadow: 0 16px 36px -14px rgba(32, 8, 18, 0.65);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .ll-song-card.is-playing {
+      border-color: rgba(244, 143, 177, 0.48);
+      box-shadow: 0 18px 42px -12px rgba(180, 68, 105, 0.45);
+    }
+
+    .ll-progress-track {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    .ll-progress-track::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+    }
+
+    .ll-vol-slider {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 68px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+    .ll-vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .eq-bars span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: #f48fb1;
+      height: 30%;
+      animation: eq-bar 0.85s ease-in-out infinite;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.12s; }
+
+    /* Floating scroll to top & re-lock buttons */
+    .ll-fab {
+      background: rgba(34, 24, 38, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background 0.2s;
+      cursor: pointer;
+    }
+    .ll-fab:hover {
+      transform: translateY(-2px);
+      background: rgba(176, 86, 109, 0.88);
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: rgba(255, 232, 240, 0.35);
+      pointer-events: none;
+      animation: float-heart 7s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Rose Backdrop & Falling Petals -->
+  <div class="ll-fixed-bg" aria-hidden="true"></div>
+  <div class="ll-fixed-tint" aria-hidden="true"></div>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Wrong PIN Screen Flash -->
+  <div id="error-flash" aria-hidden="true" class="fixed inset-0 z-40 pointer-events-none transition-opacity duration-200" style="background: var(--ll-error-flash); opacity: 0;"></div>
+
+  <!-- Blooming Rose Curtain Unlock Transition -->
+  <div id="rose-curtain" aria-hidden="true"></div>
+
+  <!-- ==================== STAGE 1: LOCK SCREEN ==================== -->
+  <section id="lock-screen" class="ll-enter relative z-20 flex min-h-svh items-center justify-center px-5 py-10 overflow-hidden">
+    <!-- Swaying Side Floral Blooms -->
+    <div id="bloom-left" aria-hidden="true" class="ll-bloom-left pointer-events-none fixed -left-14 sm:-left-10 top-1/4 z-10 w-[44vw] max-w-[360px] select-none">
+      <img src="./assets/bloom.webp" alt="" class="h-auto w-full object-contain drop-shadow-[0_18px_36px_rgba(140,40,75,0.4)]">
+    </div>
+    <div id="bloom-right" aria-hidden="true" class="ll-bloom-right pointer-events-none fixed -right-14 sm:-right-10 top-1/3 z-10 w-[44vw] max-w-[360px] select-none">
+      <img src="./assets/bloom.webp" alt="" class="h-auto w-full object-contain drop-shadow-[0_18px_36px_rgba(140,40,75,0.4)]">
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center">
+      <div id="keypad-card" class="ll-glass-panel w-[19.5rem] sm:w-[21.5rem] rounded-[2rem] p-7">
+        <p class="text-center text-sm tracking-[0.22em] uppercase mb-1" style="font-family: var(--ll-font-display); color: var(--ll-fg-85);">
+          A secret, just for us
+        </p>
+        <p class="mb-3 text-center text-xs tracking-wider font-medium" style="color: rgba(110, 42, 66, 0.85);">
+          For Zubi ♡
+        </p>
+
+        <!-- 6 PIN Dots -->
+        <div id="pin-dots" class="mb-7 flex items-center justify-center gap-3" aria-label="PIN entry progress">
+          <span class="pin-dot h-2.5 w-2.5 rounded-full transition-all duration-300" style="background: rgba(90, 62, 74, 0.22); transform: scale(1);"></span>
+          <span class="pin-dot h-2.5 w-2.5 rounded-full transition-all duration-300" style="background: rgba(90, 62, 74, 0.22); transform: scale(1);"></span>
+          <span class="pin-dot h-2.5 w-2.5 rounded-full transition-all duration-300" style="background: rgba(90, 62, 74, 0.22); transform: scale(1);"></span>
+          <span class="pin-dot h-2.5 w-2.5 rounded-full transition-all duration-300" style="background: rgba(90, 62, 74, 0.22); transform: scale(1);"></span>
+          <span class="pin-dot h-2.5 w-2.5 rounded-full transition-all duration-300" style="background: rgba(90, 62, 74, 0.22); transform: scale(1);"></span>
+          <span class="pin-dot h-2.5 w-2.5 rounded-full transition-all duration-300" style="background: rgba(90, 62, 74, 0.22); transform: scale(1);"></span>
+        </div>
+
+        <!-- 3x4 Keypad Grid -->
+        <div class="grid grid-cols-3 gap-3">
+          <button type="button" data-key="1" aria-label="1" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">1</button>
+          <button type="button" data-key="2" aria-label="2" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">2</button>
+          <button type="button" data-key="3" aria-label="3" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">3</button>
+          <button type="button" data-key="4" aria-label="4" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">4</button>
+          <button type="button" data-key="5" aria-label="5" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">5</button>
+          <button type="button" data-key="6" aria-label="6" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">6</button>
+          <button type="button" data-key="7" aria-label="7" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">7</button>
+          <button type="button" data-key="8" aria-label="8" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">8</button>
+          <button type="button" data-key="9" aria-label="9" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">9</button>
+
+          <button type="button" id="btn-clear" aria-label="Clear input" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl" style="color: rgba(90, 62, 74, 0.68);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+          </button>
+          <button type="button" data-key="0" aria-label="0" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl text-lg font-light tracking-wide">0</button>
+          <button type="button" id="btn-backspace" aria-label="Delete digit" class="ll-glass-key flex h-[3.55rem] items-center justify-center rounded-2xl" style="color: rgba(90, 62, 74, 0.68);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path><path d="m12 9 6 6"></path><path d="m18 9-6 6"></path></svg>
+          </button>
+        </div>
+
+        <!-- Hint shown on wrong PIN -->
+        <p id="pin-hint" class="mt-5 text-center text-xs tracking-[0.2em] uppercase transition-all duration-300 opacity-0 h-4 select-none" style="font-family: var(--ll-font-display); color: rgba(90, 42, 58, 0.92); font-weight: 600;">
+          HINT: YOU ARE MY NO:
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 2: UNLOCKED KEEPSAKE ==================== -->
+  <main id="unlocked-content" class="hidden relative z-20 w-full">
+    <!-- Section 1: Photobooth Strip + Handwritten Letter -->
+    <section id="sec-letter" class="min-h-svh w-full max-w-5xl mx-auto px-5 pt-10 pb-16 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-10 lg:gap-14">
+
+      <!-- Left: Photobooth Strip with Print Animation & 3D Flip -->
+      <div class="flex flex-col items-center shrink-0">
+        <div class="ll-dispenser-slot" aria-hidden="true"></div>
+        <div id="print-window" class="ll-print-window">
+          <div id="print-strip-wrap" class="ll-print-strip-wrap">
+            <div id="flip-scene" class="ll-flip-scene" role="button" tabindex="0" aria-label="Flip photobooth strip">
+              <div id="flip-inner" class="ll-flip-inner">
+                <!-- Front: 4 Upright Memories (2 Photos + 2 Looping Videos) -->
+                <div class="ll-flip-face ll-strip-card">
+                  <!-- Slot 1: Sunlit Portrait -->
+                  <div class="ll-media-slot">
+                    <img src="./assets/photo2_sunlight.jpg" alt="Zubi smiling in golden sunlight" style="object-position: center 22%;">
+                  </div>
+
+                  <!-- Slot 2: Upright Smiling & Hair Flip Video -->
+                  <div class="ll-media-slot">
+                    <video id="mem-vid-2" src="./assets/video2_smile.mp4" autoplay loop muted playsinline preload="auto" style="object-position: center 25%;"></video>
+                    <button type="button" class="ll-sound-pill" data-video-toggle="mem-vid-2" aria-label="Toggle video audio">
+                      <span class="sound-icon">🔇</span>
+                      <span class="sound-label">Sound</span>
+                    </button>
+                  </div>
+
+                  <!-- Slot 3: Upright White Flower Portrait -->
+                  <div class="ll-media-slot">
+                    <img src="./assets/photo1_flower.jpg" alt="Zubi with a white flower in her hair" style="object-position: center 22%;">
+                  </div>
+
+                  <!-- Slot 4: Upright Bunny Hat Video -->
+                  <div class="ll-media-slot">
+                    <video id="mem-vid-1" src="./assets/video1_bunny.mp4" autoplay loop muted playsinline preload="auto" style="object-position: center 32%;"></video>
+                    <button type="button" class="ll-sound-pill" data-video-toggle="mem-vid-1" aria-label="Toggle video audio">
+                      <span class="sound-icon">🔇</span>
+                      <span class="sound-label">Sound</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Back: Secret Keepsake Note -->
+                <div class="ll-flip-face ll-flip-back">
+                  <p class="text-xs tracking-[0.26em] uppercase mb-4" style="font-family: var(--ll-font-display); color: rgba(90, 62, 74, 0.7);">
+                    LOCKED IN LOVE
+                  </p>
+                  <p class="text-2xl leading-relaxed mb-5" style="font-family: var(--ll-font-letter); color: #5a3e4a;">
+                    My favorite moments of you — every smile, every glance, kept safe right here forever.
+                  </p>
+                  <p class="text-3xl mb-6" style="font-family: var(--ll-font-cursive); color: #8c3d58;">
+                    Always yours, Magma ♡
+                  </p>
+                  <span class="text-[11px] tracking-[0.22em] uppercase" style="font-family: var(--ll-font-display); color: rgba(90, 62, 74, 0.55);">
+                    Tap again to turn back
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-center text-xs tracking-[0.25em] uppercase select-none" style="font-family: var(--ll-font-display); color: rgba(255, 240, 245, 0.82); text-shadow: 0 1px 6px rgba(60, 15, 32, 0.6);">
+          TAP THE PHOTO
+        </p>
+      </div>
+
+      <!-- Right: Handwritten Love Letter -->
+      <div class="w-full max-w-[440px] flex flex-col items-center">
+        <article class="ll-paper-sheet w-full px-7 py-9 sm:px-9 sm:py-11">
+          <div class="space-y-6 text-[1.45rem] sm:text-[1.6rem] leading-[1.62] tracking-[0.01em]">
+            <p>Dearest Zubi,</p>
+
+            <p>
+              I wrote this letter for the days when the world feels too loud, so you'd always have a quiet place to find me. Every word behind this lock is yours, and only yours.
+            </p>
+
+            <p>
+              I don't say it enough, but you are the best part of every single day. The way you care without ever asking for anything back — that's a kind of beautiful nobody else gets to see, and I get to see it every day.
+            </p>
+
+            <p>
+              However far apart we are, and however long the day feels, remember this: you are loved beyond measure, beyond distance, beyond words.
+            </p>
+
+            <p>
+              Keep this letter close. On the hard days, read it twice.
+            </p>
+
+            <p>Yours, completely.</p>
+
+            <p class="pt-1">
+              With everything I have,<br>
+              <span class="tracking-wider">MAGMA</span>
+            </p>
+          </div>
+        </article>
+
+        <a href="#sec-songs" class="mt-7 inline-flex flex-col items-center gap-1.5 text-xs tracking-[0.28em] uppercase transition-opacity hover:opacity-100 opacity-80" style="font-family: var(--ll-font-display); color: rgba(255, 238, 244, 0.9); text-shadow: 0 1px 8px rgba(60, 15, 32, 0.65);">
+          <span>SCROLL DOWN</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: Our Songs -->
+    <section id="sec-songs" class="w-full max-w-xl mx-auto px-5 py-16 sm:py-24">
+      <div class="text-center mb-10">
+        <h2 class="text-5xl sm:text-6xl font-normal mb-2" style="font-family: var(--ll-font-cursive); color: rgba(74, 28, 46, 0.92); text-shadow: 0 2px 18px rgba(255, 224, 236, 0.7);">
+          Our Songs
+        </h2>
+        <p class="text-xs tracking-[0.3em] uppercase" style="font-family: var(--ll-font-display); color: rgba(90, 42, 60, 0.85); text-shadow: 0 1px 10px rgba(255, 228, 238, 0.65);">
+          THE SOUNDTRACK OF US
+        </p>
+      </div>
+
+      <div id="songs-list" class="space-y-4"></div>
+    </section>
+
+    <!-- Section 3: Finale -->
+    <section id="sec-finale" class="relative min-h-[75svh] w-full flex items-center justify-center px-6 py-24 overflow-hidden">
+      <!-- Subtle Floating Hearts -->
+      <span class="floating-heart text-4xl" style="left: 14%; top: 58%; animation-delay: 0s;">♡</span>
+      <span class="floating-heart text-5xl" style="left: 76%; top: 48%; animation-delay: 1.8s;">♡</span>
+      <span class="floating-heart text-3xl" style="left: 34%; top: 72%; animation-delay: 3.1s;">♡</span>
+      <span class="floating-heart text-6xl" style="left: 62%; top: 68%; animation-delay: 4.5s;">♡</span>
+      <span class="floating-heart text-2xl" style="left: 22%; top: 36%; animation-delay: 2.3s;">♡</span>
+
+      <div class="relative z-10 text-center max-w-lg mx-auto px-5 py-8 rounded-3xl" style="background: rgba(255, 236, 242, 0.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.28);">
+        <p class="text-4xl sm:text-5xl leading-[1.35]" style="font-family: var(--ll-font-cursive); color: rgba(74, 28, 46, 0.94); text-shadow: 0 2px 16px rgba(255, 235, 242, 0.8);">
+          Every word was true. It always will be ♡
+        </p>
+      </div>
+    </section>
+
+    <!-- Floating Controls: Re-lock & Scroll to Top -->
+    <div id="floating-actions" class="fixed right-4 bottom-5 z-30 flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-300">
+      <button type="button" id="btn-relock" aria-label="Lock vault again" title="Lock again" class="ll-fab w-11 h-11 rounded-full flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+      <button type="button" id="btn-scroll-top" aria-label="Scroll to top" title="Back to top" class="ll-fab w-11 h-11 rounded-full flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= FALLING ROSE PETALS CANVAS ================= */
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createPetal(randomY) {
+        const colors = [
+          'rgba(255, 209, 222, 0.72)',
+          'rgba(244, 152, 180, 0.68)',
+          'rgba(225, 112, 146, 0.62)',
+          'rgba(255, 232, 238, 0.75)',
+          'rgba(196, 74, 112, 0.52)'
+        ];
+        return {
+          x: Math.random() * canvas.width,
+          y: randomY ? Math.random() * canvas.height : -20 - Math.random() * 60,
+          w: 7 + Math.random() * 10,
+          h: 5 + Math.random() * 7,
+          vx: -0.45 + Math.random() * 0.9,
+          vy: 0.65 + Math.random() * 1.15,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.035,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.015 + Math.random() * 0.02,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+
+      function initPetals() {
+        resizeCanvas();
+        const count = Math.min(34, Math.max(18, Math.floor(window.innerWidth / 28)));
+        petals = Array.from({ length: count }, () => createPetal(true));
+      }
+
+      function drawPetals() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.sway += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.rot += p.vrot;
+
+          if (p.y > canvas.height + 24 || p.x < -30 || p.x > canvas.width + 30) {
+            petals[i] = createPetal(false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.h);
+          ctx.bezierCurveTo(p.w, -p.h * 0.6, p.w * 0.9, p.h * 0.9, 0, p.h);
+          ctx.bezierCurveTo(-p.w * 0.9, p.h * 0.9, -p.w, -p.h * 0.6, 0, -p.h);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(drawPetals);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      initPetals();
+      drawPetals();
+
+      /* ================= PASSCODE VAULT LOGIC ================= */
+      const CORRECT_PIN = '111111';
+      let enteredPin = '';
+      let isLocked = true;
+      let isTransitioning = false;
+
+      const lockScreen = document.getElementById('lock-screen');
+      const unlockedContent = document.getElementById('unlocked-content');
+      const keypadCard = document.getElementById('keypad-card');
+      const pinDots = Array.from(document.querySelectorAll('.pin-dot'));
+      const pinHint = document.getElementById('pin-hint');
+      const errorFlash = document.getElementById('error-flash');
+      const bloomLeft = document.getElementById('bloom-left');
+      const bloomRight = document.getElementById('bloom-right');
+      const roseCurtain = document.getElementById('rose-curtain');
+      const printWindow = document.getElementById('print-window');
+      const printStripWrap = document.getElementById('print-strip-wrap');
+      const floatingActions = document.getElementById('floating-actions');
+
+      function updateDots() {
+        pinDots.forEach((dot, idx) => {
+          if (idx < enteredPin.length) {
+            dot.style.background = '#4a2634';
+            dot.style.transform = 'scale(1.22)';
+          } else {
+            dot.style.background = 'rgba(90, 62, 74, 0.22)';
+            dot.style.transform = 'scale(1)';
+          }
+        });
+      }
+
+      function triggerWrongPin() {
+        isTransitioning = true;
+        errorFlash.style.opacity = '1';
+        keypadCard.classList.remove('ll-shake');
+        void keypadCard.offsetWidth;
+        keypadCard.classList.add('ll-shake');
+        pinHint.style.opacity = '1';
+
+        setTimeout(() => {
+          errorFlash.style.opacity = '0';
+        }, 260);
+
+        setTimeout(() => {
+          enteredPin = '';
+          updateDots();
+          keypadCard.classList.remove('ll-shake');
+          isTransitioning = false;
+        }, 560);
+      }
+
+      function triggerUnlock() {
+        isTransitioning = true;
+        isLocked = false;
+        keypadCard.classList.add('ll-unlocking-panel');
+        bloomLeft.classList.add('parting');
+        bloomRight.classList.add('parting');
+
+        setTimeout(() => {
+          roseCurtain.classList.remove('active');
+          void roseCurtain.offsetWidth;
+          roseCurtain.classList.add('active');
+        }, 320);
+
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          unlockedContent.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+
+          // Trigger photobooth printing animation
+          printWindow.classList.remove('printing');
+          printStripWrap.classList.remove('printing');
+          void printWindow.offsetWidth;
+          printWindow.classList.add('printing');
+          printStripWrap.classList.add('printing');
+
+          // Ensure videos play smoothly
+          document.querySelectorAll('#sec-letter video').forEach((v) => {
+            v.muted = true;
+            v.play().catch(() => {});
+          });
+
+          floatingActions.style.opacity = '1';
+          floatingActions.style.pointerEvents = 'auto';
+        }, 1050);
+
+        setTimeout(() => {
+          roseCurtain.classList.remove('active');
+          isTransitioning = false;
+        }, 2200);
+      }
+
+      function handleDigit(digit) {
+        if (!isLocked || isTransitioning) return;
+        if (enteredPin.length >= 6) return;
+        enteredPin += digit;
+        updateDots();
+        if (enteredPin.length === 6) {
+          setTimeout(() => {
+            if (enteredPin === CORRECT_PIN) {
+              triggerUnlock();
+            } else {
+              triggerWrongPin();
+            }
+          }, 160);
+        }
+      }
+
+      function handleClear() {
+        if (!isLocked || isTransitioning) return;
+        enteredPin = '';
+        updateDots();
+      }
+
+      function handleBackspace() {
+        if (!isLocked || isTransitioning) return;
+        enteredPin = enteredPin.slice(0, -1);
+        updateDots();
+      }
+
+      document.querySelectorAll('[data-key]').forEach((btn) => {
+        btn.addEventListener('click', () => handleDigit(btn.dataset.key));
+      });
+      document.getElementById('btn-clear').addEventListener('click', handleClear);
+      document.getElementById('btn-backspace').addEventListener('click', handleBackspace);
+
+      window.addEventListener('keydown', (e) => {
+        if (!isLocked || isTransitioning) return;
+        if (e.key >= '0' && e.key <= '9') {
+          handleDigit(e.key);
+        } else if (e.key === 'Backspace') {
+          handleBackspace();
+        } else if (e.key === 'Escape') {
+          handleClear();
+        }
+      });
+
+      /* ================= PHOTOBOOTH FLIP & VIDEO SOUND ================= */
+      const flipScene = document.getElementById('flip-scene');
+      const flipInner = document.getElementById('flip-inner');
+
+      function toggleFlip() {
+        flipInner.classList.toggle('is-flipped');
+      }
+
+      flipScene.addEventListener('click', toggleFlip);
+      flipScene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+
+      function muteAllVideos() {
+        document.querySelectorAll('[data-video-toggle]').forEach((btn) => {
+          const vid = document.getElementById(btn.dataset.videoToggle);
+          if (vid) vid.muted = true;
+          btn.querySelector('.sound-icon').textContent = '🔇';
+          btn.querySelector('.sound-label').textContent = 'Sound';
+        });
+      }
+
+      document.querySelectorAll('[data-video-toggle]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const vid = document.getElementById(btn.dataset.videoToggle);
+          if (!vid) return;
+          const willUnmute = vid.muted;
+          muteAllVideos();
+          if (willUnmute) {
+            pauseAllSongs();
+            vid.muted = false;
+            vid.play().catch(() => {});
+            btn.querySelector('.sound-icon').textContent = '🔊';
+            btn.querySelector('.sound-label').textContent = 'On';
+          }
+        });
+      });
+
+      /* ================= OUR SONGS (APPLE MUSIC CARDS + ITUNES API) ================= */
+      const SONGS = [
+        {
+          id: 'be-my-baby',
+          title: 'Be My Baby',
+          artist: 'The Ronettes',
+          query: 'Be My Baby The Ronettes',
+          fallbackColor: ['#8c2f4b', '#d97a94'],
+          duration: 29
+        },
+        {
+          id: 'until-i-found-you',
+          title: 'Until I Found You',
+          artist: 'Stephen Sanchez',
+          query: 'Until I Found You Stephen Sanchez',
+          fallbackColor: ['#275280', '#69a2d6'],
+          duration: 30
+        },
+        {
+          id: 'marguerita',
+          title: 'Marguerita',
+          artist: 'Elvis Presley',
+          query: 'Marguerita Elvis Presley',
+          fallbackColor: ['#8c3820', '#e09145'],
+          duration: 30
+        },
+        {
+          id: 'baby',
+          title: 'Baby',
+          artist: 'Justin Bieber, Ludacris',
+          query: 'Baby Justin Bieber Ludacris',
+          fallbackColor: ['#3b3b42', '#8f8f99'],
+          duration: 29
+        },
+        {
+          id: 'cant-help-falling',
+          title: "Can't Help Falling in Love",
+          artist: 'Elvis Presley',
+          query: "Can't Help Falling in Love Elvis Presley",
+          fallbackColor: ['#733245', '#c97b5d'],
+          duration: 28
+        },
+        {
+          id: 'perfect',
+          title: 'Perfect',
+          artist: 'Ed Sheeran',
+          query: 'Perfect Ed Sheeran',
+          fallbackColor: ['#124e78', '#38a3d1'],
+          duration: 29
+        }
+      ];
+
+      const audioEl = new Audio();
+      audioEl.preload = 'none';
+      audioEl.volume = 0.85;
+
+      let activeSongIndex = -1;
+      let isPlaying = false;
+      let synthTimer = null;
+      let synthCurrentTime = 0;
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function makeFallbackCover(song) {
+        const [c1, c2] = song.fallbackColor;
+        const initial = song.title.charAt(0).toUpperCase();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g)"/>
+          <circle cx="100" cy="100" r="52" fill="rgba(255,255,255,0.14)"/>
+          <text x="100" y="116" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="60" font-weight="600">${initial}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function pauseAllSongs() {
+        audioEl.pause();
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        isPlaying = false;
+        updateAllSongCardsUI();
+      }
+
+      function startFallbackPlayback(index) {
+        if (synthTimer) clearInterval(synthTimer);
+        const song = SONGS[index];
+        const total = song.duration || 30;
+        synthCurrentTime = 0;
+        isPlaying = true;
+        updateAllSongCardsUI();
+
+        synthTimer = setInterval(() => {
+          synthCurrentTime += 0.25;
+          if (synthCurrentTime >= total) {
+            synthCurrentTime = 0;
+            playSong((index + 1) % SONGS.length);
+            return;
+          }
+          updateSongProgressUI(index, synthCurrentTime, total);
+        }, 250);
+      }
+
+      function playSong(index) {
+        muteAllVideos();
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+
+        const song = SONGS[index];
+        const sameSong = activeSongIndex === index;
+        activeSongIndex = index;
+
+        if (song.previewUrl) {
+          if (!sameSong || audioEl.src !== song.previewUrl) {
+            audioEl.src = song.previewUrl;
+          }
+          audioEl.play().then(() => {
+            isPlaying = true;
+            updateAllSongCardsUI();
+          }).catch(() => {
+            startFallbackPlayback(index);
+          });
+        } else {
+          startFallbackPlayback(index);
+        }
+      }
+
+      function toggleSong(index) {
+        if (activeSongIndex === index && isPlaying) {
+          pauseAllSongs();
+        } else {
+          playSong(index);
+        }
+      }
+
+      function updateSongProgressUI(index, current, duration) {
+        const card = document.querySelector(`[data-song-index="${index}"]`);
+        if (!card) return;
+        const pct = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
+        const range = card.querySelector('.ll-progress-track');
+        const tCur = card.querySelector('.time-current');
+        const tRem = card.querySelector('.time-remaining');
+        range.value = pct;
+        range.style.background = `linear-gradient(to right, rgba(255,255,255,0.92) ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
+        tCur.textContent = formatTime(current);
+        tRem.textContent = '-' + formatTime(Math.max(0, duration - current));
+      }
+
+      function updateAllSongCardsUI() {
+        SONGS.forEach((song, idx) => {
+          const card = document.querySelector(`[data-song-index="${idx}"]`);
+          if (!card) return;
+          const active = idx === activeSongIndex && isPlaying;
+          card.classList.toggle('is-playing', active);
+          const eq = card.querySelector('.eq-bars');
+          eq.style.opacity = active ? '1' : '0';
+          const playIcon = card.querySelector('.icon-play');
+          const pauseIcon = card.querySelector('.icon-pause');
+          playIcon.classList.toggle('hidden', active);
+          pauseIcon.classList.toggle('hidden', !active);
+        });
+      }
+
+      audioEl.addEventListener('timeupdate', () => {
+        if (activeSongIndex >= 0 && isPlaying) {
+          const dur = isFinite(audioEl.duration) ? audioEl.duration : (SONGS[activeSongIndex].duration || 30);
+          updateSongProgressUI(activeSongIndex, audioEl.currentTime, dur);
+        }
+      });
+
+      audioEl.addEventListener('ended', () => {
+        if (activeSongIndex >= 0) {
+          playSong((activeSongIndex + 1) % SONGS.length);
+        }
+      });
+
+      function renderSongs() {
+        const list = document.getElementById('songs-list');
+        list.innerHTML = '';
+
+        SONGS.forEach((song, idx) => {
+          const card = document.createElement('div');
+          card.className = 'll-song-card rounded-2xl p-3.5 sm:p-4 text-white';
+          card.dataset.songIndex = String(idx);
+
+          const coverUrl = song.artworkUrl || makeFallbackCover(song);
+
+          card.innerHTML = `
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <img class="song-cover w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0 shadow-lg bg-black/40" src="${coverUrl}" alt="${song.title} cover">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-white/90 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.01 2.97 1.07.08 2.16-.54 2.83-1.34z"/></svg>
+                      <h3 class="text-sm sm:text-base font-semibold tracking-tight truncate">${song.title}</h3>
+                    </div>
+                    <p class="text-xs text-white/65 truncate mt-0.5">${song.artist}</p>
+                  </div>
+                  <div class="eq-bars shrink-0 transition-opacity duration-200" style="opacity: 0;" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mt-3">
+                  <div class="flex items-center justify-between text-[10px] text-white/55 font-mono mb-1">
+                    <span class="time-current">0:00</span>
+                    <span class="time-remaining">-${formatTime(song.duration)}</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="0" step="0.5" aria-label="Seek ${song.title}" class="ll-progress-track">
+                </div>
+
+                <!-- Playback Controls -->
+                <div class="mt-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <button type="button" class="btn-prev text-white/65 hover:text-white transition-colors p-1" aria-label="Previous song">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                    </button>
+                    <button type="button" class="btn-play w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow" aria-label="Play or pause ${song.title}">
+                      <svg class="icon-play w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      <svg class="icon-pause hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button type="button" class="btn-next text-white/65 hover:text-white transition-colors p-1" aria-label="Next song">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 text-white/55">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <input type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" class="ll-vol-slider">
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.btn-play').addEventListener('click', () => toggleSong(idx));
+          card.querySelector('.btn-prev').addEventListener('click', () => playSong((idx - 1 + SONGS.length) % SONGS.length));
+          card.querySelector('.btn-next').addEventListener('click', () => playSong((idx + 1) % SONGS.length));
+
+          const seekInput = card.querySelector('.ll-progress-track');
+          seekInput.addEventListener('input', (e) => {
+            const pct = parseFloat(e.target.value) / 100;
+            if (activeSongIndex === idx && song.previewUrl && isFinite(audioEl.duration)) {
+              audioEl.currentTime = pct * audioEl.duration;
+            } else if (activeSongIndex === idx && synthTimer) {
+              synthCurrentTime = pct * (song.duration || 30);
+            }
+          });
+
+          const volInput = card.querySelector('.ll-vol-slider');
+          volInput.addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            audioEl.volume = v;
+            document.querySelectorAll('.ll-vol-slider').forEach((s) => { s.value = v; });
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      async function hydrateSongsFromItunes() {
+        await Promise.all(SONGS.map(async (song, idx) => {
+          try {
+            const url = 'https://itunes.apple.com/search?term=' + encodeURIComponent(song.query) + '&media=music&entity=song&limit=3';
+            const res = await fetch(url);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && Array.isArray(data.results) && data.results.length > 0) {
+              const hit = data.results.find((r) => r.previewUrl) || data.results[0];
+              if (hit.previewUrl) song.previewUrl = hit.previewUrl;
+              if (hit.artworkUrl100) {
+                song.artworkUrl = hit.artworkUrl100.replace('100x100bb', '300x300bb');
+                const card = document.querySelector(`[data-song-index="${idx}"]`);
+                if (card) {
+                  const img = card.querySelector('.song-cover');
+                  if (img) img.src = song.artworkUrl;
+                }
+              }
+            }
+          } catch (_) {
+            // Keep stylish fallback cover & playback gracefully
+          }
+        }));
+      }
+
+      renderSongs();
+      hydrateSongsFromItunes();
+
+      /* ================= FLOATING SCROLL-TO-TOP & RE-LOCK ================= */
+      document.getElementById('btn-scroll-top').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-relock').addEventListener('click', () => {
+        pauseAllSongs();
+        muteAllVideos();
+        isLocked = true;
+        isTransitioning = false;
+        enteredPin = '';
+        updateDots();
+        pinHint.style.opacity = '0';
+        keypadCard.classList.remove('ll-unlocking-panel', 'll-shake');
+        bloomLeft.classList.remove('parting');
+        bloomRight.classList.remove('parting');
+        flipInner.classList.remove('is-flipped');
+        floatingActions.style.opacity = '0';
+        floatingActions.style.pointerEvents = 'none';
+        unlockedContent.classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    })();
+  </script>
+</body>
+</html>
